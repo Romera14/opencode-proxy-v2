@@ -7,7 +7,7 @@
 
 Per-provider proxy configuration for **OpenCode V2**. Route different AI providers through different HTTP/HTTPS/SOCKS proxies, while other providers connect directly.
 
-A fork/rewrite of [`Entropt/opencode-proxy`](https://github.com/Entropt/opencode-proxy) (itself a fork of [`Chongyao/opencode-proxy`](https://github.com/Chongyao/opencode-proxy)) for the OpenCode V2 plugin API. Tested on OpenCode `v2.4.6`.
+A fork/rewrite of [`Entropt/opencode-proxy`](https://github.com/Entropt/opencode-proxy) (itself a fork of [`Chongyao/opencode-proxy`](https://github.com/Chongyao/opencode-proxy)) for the OpenCode V2 plugin API. Tested with OpenCode `v2.4.6` locally and `v2.5.1` in CI.
 
 ```jsonc
 // ~/.config/opencode/proxy.json
@@ -164,7 +164,7 @@ CI runs formatting, typechecking, unit tests and the end-to-end harness on Ubunt
 
 - Covers **model traffic** (session requests: primary, title, compaction, generate). Provider model-discovery/auth calls, MCP servers, websearch and tool-initiated `fetch` calls are not routed by this plugin.
 - Providers whose `settings.transport` is `"websocket"` may not go through `model.request`/`baseURL` routing.
-- Uses Node-compatible `node:net`/`node:tls`/`node:http` APIs inside the OpenCode Bun runtime; tested on OpenCode V2.4.6.
+- Uses Node-compatible `node:net`/`node:tls`/`node:http` APIs inside the OpenCode Bun runtime; tested with OpenCode V2.4.6 and V2.5.1.
 - The local reverse proxy binds to `127.0.0.1` only and has no authentication of its own. Any local process can connect to it; the plugin never stores or logs API keys.
 
 ## Security notes
