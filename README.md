@@ -1,7 +1,7 @@
 # opencode-proxy-v2
 
 [![CI](https://github.com/Romera14/opencode-proxy-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/Romera14/opencode-proxy-v2/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/opencode-proxy-v2?color=cb3837&logo=npm)](https://www.npmjs.com/package/opencode-proxy-v2)
+[![npm](https://img.shields.io/badge/npm-opencode--proxy--v2-cb3837?logo=npm)](https://www.npmjs.com/package/opencode-proxy-v2)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![OpenCode V2](https://img.shields.io/badge/OpenCode-v2.4%2B-000000)](https://opencode.ai)
 
