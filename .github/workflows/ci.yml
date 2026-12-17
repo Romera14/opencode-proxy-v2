@@ -32,9 +32,7 @@ jobs:
         run: npm run typecheck
 
       - name: Install OpenCode
-        run: |
-          curl -fsSL https://opencode.ai/install | bash
-          echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+        run: npm install --global @opencode/cli
 
       - name: Show OpenCode version
         run: opencode --version
