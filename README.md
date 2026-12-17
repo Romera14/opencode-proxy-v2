@@ -13,8 +13,8 @@ A fork/rewrite of [`Entropt/opencode-proxy`](https://github.com/Entropt/opencode
 // ~/.config/opencode/proxy.json
 {
   "openai": "http://127.0.0.1:8118",
-  "anthropic": "socks5://user:pass@127.0.0.1:1080",
-  "google": "http://127.0.0.1:20171",
+  "anthropic": "socks5://user:pass@proxy.example.com:1080",
+  "google": "https://proxy.example.net:8443",
   "default": "socks5://127.0.0.1:1080",
 }
 ```
@@ -24,6 +24,7 @@ Unlisted providers connect directly (unless `"default"`/`"*"` is set).
 ## Features
 
 - Per-provider routing by OpenCode provider ID (`openai`, `anthropic`, `google`, custom providers, etc.)
+- Works with any reachable HTTP/HTTPS/SOCKS proxy — local (`127.0.0.1`), LAN, or remote host:port
 - Proxy transports: HTTP (`CONNECT`), HTTPS proxy, SOCKS5 (`socks5://` and `socks://` alias), SOCKS4
 - Proxy authentication via `user:pass@` in the proxy URL
 - Streaming-safe: SSE and chunked responses pass through untouched
@@ -97,8 +98,8 @@ File: `~/.config/opencode/proxy.json` (or `$XDG_CONFIG_HOME/opencode/proxy.json`
 {
   "debug": true,
   "openai": "http://127.0.0.1:8118",
-  "anthropic": "socks5://user:pass@127.0.0.1:1080",
-  "google": "http://127.0.0.1:1080",
+  "anthropic": "socks5://user:pass@proxy.example.com:1080",
+  "google": "https://proxy.example.net:8443",
   "default": "socks5://127.0.0.1:1080"
 }
 ```
@@ -111,6 +112,7 @@ File: `~/.config/opencode/proxy.json` (or `$XDG_CONFIG_HOME/opencode/proxy.json`
 
 - Provider IDs are the same IDs used in `opencode.json(c)`: `openai`, `anthropic`, `google`, `google-vertex`, `openrouter`,
   `deepseek`, `groq`, `mistral`, `xai`, `github-copilot`, custom provider IDs, etc.
+- Proxy URLs can point to any reachable proxy: local (`127.0.0.1`), LAN, or a remote host (`proxy.example.com:8080`). Only the plugin's internal reverse proxy is bound to `127.0.0.1`; the upstream proxy is not restricted to localhost.
 - Supported proxy schemes: `http://`, `https://`, `socks5://` (alias `socks://`), `socks4://`.
 - Authentication: `protocol://user:pass@host:port`. Percent-encode special characters (`@`, `:`, `/`) inside credentials.
 - Invalid entries are logged and skipped; other providers keep working.
@@ -122,7 +124,7 @@ File: `~/.config/opencode/proxy.json` (or `$XDG_CONFIG_HOME/opencode/proxy.json`
 1. `setup(ctx)` starts a local HTTP/1.1 reverse proxy on `127.0.0.1:<ephemeral port>` (shared per process if OpenCode loads the plugin more than once).
 2. A `ctx.session.hook("model.request", ...)` callback looks up the request's `providerID` in `proxy.json`. If a proxy is configured, it replaces `event.baseURL` with `http://127.0.0.1:<port>/<route-token>`.
 3. The provider driver sends its request to the local proxy.
-4. The local proxy opens a tunnel to the real provider through the configured proxy (HTTP `CONNECT`, HTTPS proxy, SOCKS5, or SOCKS4), wraps it in TLS for `https://` targets, and forwards the HTTP exchange verbatim — streaming SSE and chunked bodies pass through untouched.
+4. The local proxy opens a tunnel to the real provider through the configured upstream proxy (local or remote; HTTP `CONNECT`, HTTPS proxy, SOCKS5, or SOCKS4), wraps it in TLS for `https://` targets, and forwards the HTTP exchange verbatim — streaming SSE and chunked bodies pass through untouched.
 
 TLS certificate verification is enabled and uses the system trust store plus `NODE_EXTRA_CA_CERTS` if set.
 
@@ -165,12 +167,11 @@ CI runs formatting, typechecking, unit tests and the end-to-end harness on Ubunt
 - Covers **model traffic** (session requests: primary, title, compaction, generate). Provider model-discovery/auth calls, MCP servers, websearch and tool-initiated `fetch` calls are not routed by this plugin.
 - Providers whose `settings.transport` is `"websocket"` may not go through `model.request`/`baseURL` routing.
 - Uses Node-compatible `node:net`/`node:tls`/`node:http` APIs inside the OpenCode Bun runtime; tested with OpenCode V2.4.6 and V2.5.1.
-- The local reverse proxy binds to `127.0.0.1` only and has no authentication of its own. Any local process can connect to it; the plugin never stores or logs API keys.
+- The local reverse proxy binds to `127.0.0.1` only and has no authentication of its own. Any local process can connect to it.
 
 ## Security notes
 
 - `proxy.json` may contain proxy credentials in plain text; restrict it with `chmod 600 ~/.config/opencode/proxy.json`.
-- Keep API keys out of `opencode.json(c)` where possible: use `"apiKey": "{env:OPENAI_API_KEY}"`.
 - Redirecting a provider's `baseURL` to a local proxy is intentional behavior: do not configure untrusted proxy URLs.
 - See [SECURITY.md](SECURITY.md) for reporting vulnerabilities and the full security model.
 

@@ -19,4 +19,4 @@
 - [ ] `npm run typecheck` passes
 - [ ] `npm test` passes
 - [ ] Documentation (`README.md`, `CHANGELOG.md`) updated if needed
-- [ ] No API keys, proxy credentials or other secrets included
+- [ ] No secrets, proxy credentials or other sensitive data included

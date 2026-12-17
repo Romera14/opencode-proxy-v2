@@ -6,7 +6,7 @@ Thanks for your interest in improving `opencode-proxy-v2`! Contributions of all 
 
 - Search existing issues before opening a new one.
 - Use the issue templates and include your OpenCode version, OS, proxy type, and redacted logs.
-- **Never include API keys, proxy credentials, or unredacted config files.** See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
+- **Never include secrets, proxy credentials, or unredacted config files.** See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
 ## Development setup
 
