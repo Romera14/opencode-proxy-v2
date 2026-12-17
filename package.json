@@ -1,0 +1,57 @@
+{
+  "name": "opencode-proxy-v2",
+  "version": "3.0.0",
+  "description": "Per-provider proxy configuration for OpenCode V2 - Route different AI providers through different HTTP/SOCKS proxies",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": [
+    "index.ts",
+    "src",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "format": "prettier --write \"**/*.{ts,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,json,md,yml,yaml}\"",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test test/*.test.ts",
+    "test:e2e": "bash test/run.sh"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "plugin",
+    "proxy",
+    "http-proxy",
+    "socks-proxy",
+    "ai",
+    "llm",
+    "provider"
+  ],
+  "author": "OpenCode Proxy Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Romera14/opencode-proxy-v2.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Romera14/opencode-proxy-v2/issues"
+  },
+  "homepage": "https://github.com/Romera14/opencode-proxy-v2#readme",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.4.0"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.5.1",
+    "@types/node": "^22.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.7.0"
+  }
+}

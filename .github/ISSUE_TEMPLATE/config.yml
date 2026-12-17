@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/Romera14/opencode-proxy-v2/security/advisories/new
+    about: Please report security issues privately instead of opening a public issue.
+  - name: OpenCode documentation
+    url: https://opencode.ai/docs
+    about: Questions about OpenCode itself, not this plugin.
